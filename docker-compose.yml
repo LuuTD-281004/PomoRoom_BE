@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - oauth-network
+    command: redis-server --appendonly yes
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node-express-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: npm run start
+volumes:
+  redis-data:
+
+networks:
+  oauth-network:
+    driver: bridge

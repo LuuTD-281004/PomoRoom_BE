@@ -1,0 +1,51 @@
+{
+  "components": {
+    "schemas": {
+      "Array": {
+        "type": "array"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/profile/avatar/upload": {
+      "put": {
+        "operationId": "ProfileV1Controller.uploadAvatar",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "avatar": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": ["avatar"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/html; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseProfileDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Upload avatar.",
+        "tags": ["Profile V 1"],
+        "security": [
+          {
+            "bearerAuth": ["string"]
+          }
+        ]
+      }
+    }
+  }
+}
